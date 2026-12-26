@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loadout for Quest</title>
+<meta name="description" content="Download Loadout, an app launcher for Meta Quest 3 and 3S with settings for each app.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f2693c'/%3E%3Cpath d='M10 9h5v30h-5zM21.500 9h5v30h-5zM33 9h5v30h-5z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M7 27h11v7H7zM18.500 13h11v7h-11zM30 22h11v7H30z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Cond;src:url(barlow_condensed_semibold.ttf);font-weight:600}
+@font-face{font-family:Body;src:url(barlow_medium.ttf);font-weight:500}
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;background:#1b1d22;color:#f1efea;font:500 18px/1.5 Body,system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;padding:clamp(40px,9vh,96px) 20px 0}
+h1{font:600 clamp(56px,11vw,104px)/1 Cond,Impact,sans-serif;margin:0}
+p{margin:12px 0 0;max-width:34ch;text-align:center;text-wrap:balance}
+a{display:inline-block;margin-top:32px;padding:20px 44px;border-radius:16px;background:#f2693c;color:#1b1d22;font-size:22px;text-decoration:none}
+a:hover{background:#ff8257}
+a:active{background:#db5a2f}
+a:focus-visible{outline:3px solid #f1efea;outline-offset:4px}
+small{margin-top:14px;font-size:15px;color:#b3b7c0;text-align:center}
+img{display:block;width:min(1040px,100%);height:auto;margin-top:clamp(40px,7vh,72px);border:1px solid #434853;border-bottom:0;border-radius:18px 18px 0 0}
+</style>
+</head>
+<body>
+<h1>Loadout</h1>
+<p>Pick the settings for each Quest app before you launch it.</p>
+<a id="get" href="Loadout.apk" download="Loadout.apk">Download for Quest</a>
+<small id="info">For Quest 3 and 3S. Needs Developer Mode.</small>
+<img src="app.webp" width="1280" height="728" alt="Loadout's settings page for one app, with refresh rate, frame rate, resolution and foveation">
+<script>
+// version.json is rewritten with every release, so the button always gives the newest build.
+fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(v => {
+  const get = document.getElementById('get');
+  get.href = 'Loadout.apk?v=' + encodeURIComponent(v.version);
+  get.download = 'Loadout-' + v.version + '.apk';
+  document.getElementById('info').textContent = 'Version ' + v.version + ', ' + v.size + '. For Quest 3 and 3S. Needs Developer Mode.';
+}).catch(() => {});
+</script>
+</body>
+</html>
