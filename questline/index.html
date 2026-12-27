@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestLine: your iPhone inside your Quest</title>
+<meta name="description" content="Answer calls, reply to texts and see your iPhone's notifications without taking off your Meta Quest 3 or 3S.">
+<meta property="og:title" content="QuestLine">
+<meta property="og:description" content="Your iPhone's calls, texts and notifications, inside your Quest.">
+<meta property="og:image" content="https://sleeeeeepylmao.github.io/QuestLine/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141a22">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Lexend;src:url(lexend.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#141a22;--card:#1e2631;--up:#2b3543;--text:#f2f4f7;--dim:#b0bac7;--line:#ffd166}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 Lexend,system-ui,sans-serif;overflow-x:hidden}
+main,footer{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(40px,6.6vw,76px);line-height:1.06;font-weight:600;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.015em}
+h3{font-size:21px;line-height:1.3;font-weight:600}
+.dim{color:var(--dim)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px;padding:28px 0 clamp(48px,9vh,104px)}
+.brand img{width:40px;height:40px;border-radius:11px}
+.lead{font-size:clamp(19px,2vw,22px);color:var(--dim);max-width:34ch;margin:22px 0 34px}
+.get{display:inline-block;padding:20px 38px;border-radius:18px;background:var(--line);color:var(--bg);font-weight:600;font-size:21px;text-decoration:none;transition:transform .18s cubic-bezier(.3,1.4,.6,1),background .15s}
+.get:hover{transform:scale(1.03);background:#ffdf94}.get:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid var(--text);outline-offset:4px}
+#info{margin-top:14px;font-size:15px}
+.shot{display:block;width:100%;height:auto;border-radius:clamp(14px,2.4vw,28px) clamp(14px,2.4vw,28px) 0 0;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);margin-top:clamp(44px,7vh,76px);background:var(--card)}
+section{margin-top:clamp(72px,12vh,128px)}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(56px,9vh,96px)}
+.pair p{margin-top:12px}
+.pair img{display:block;width:100%;height:auto;border-radius:22px}
+.pair:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pair:nth-child(even) div{order:2}
+ol{list-style:none;margin:30px 0 0;padding:0;counter-reset:s;display:grid;gap:14px}
+li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:22px 24px;border-radius:20px;background:var(--card)}
+li:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--up);color:var(--line);font-weight:600}
+li p{color:var(--dim);margin-top:4px}
+.note{border-radius:24px;background:var(--card);padding:clamp(24px,4vw,40px)}
+.note p{margin-top:12px;max-width:66ch}
+footer{margin-top:clamp(72px,12vh,128px);padding:28px 0 44px;color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{color:var(--text)}
+@media (max-width:760px){.pair,.pair:nth-child(even){grid-template-columns:1fr}.pair:nth-child(even) div{order:0}.get{display:block;text-align:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img src="icon.svg" alt="">QuestLine</div>
+<h1>Your iPhone, inside your Quest</h1>
+<p class="lead">Reply to texts, answer calls and see notifications without leaving your game.</p>
+<a class="get" id="get" href="QuestLine.apk" download>Download for Quest</a>
+<p class="dim" id="info">For Quest 3 and 3S. Needs Developer Mode.</p>
+</header>
+<picture><source media="(max-width:760px)" srcset="chat.webp" width="900" height="614"><img class="shot" src="messages.webp" width="1280" height="454" alt="QuestLine's Messages screen with a conversation open"></picture>
+
+<section>
+<h2>Nothing to install on the iPhone</h2>
+<p class="dim" style="margin-top:12px;max-width:56ch">QuestLine connects the way a car does, over Bluetooth. Everything stays between your iPhone and your headset, and the app has no internet access.</p>
+<div>
+<div class="pair"><div><h3>Text back from VR</h3><p class="dim">Type, talk to the keyboard, or press a quick reply you wrote yourself. Your contacts' names come along.</p></div><img src="new.webp" width="900" height="400" loading="lazy" alt="Starting a new text and picking a contact"></div>
+<div class="pair"><div><h3>Rings in both places</h3><p class="dim">A call rings on your iPhone and in the headset together. Answer, decline, hold, or use the keypad.</p></div><img src="ring.webp" width="900" height="498" loading="lazy" alt="An incoming call with Decline and Answer buttons"></div>
+<div class="pair"><div><h3>Every other app too</h3><p class="dim">Instagram, Discord, your calendar. Clear one here and it clears on your iPhone. Mute the noisy ones.</p></div><img src="notices.webp" width="900" height="349" loading="lazy" alt="A list of iPhone notifications from different apps"></div>
+</div>
+</section>
+
+<section class="note">
+<h2>Still in beta</h2>
+<p class="dim">You can answer calls from the headset, but the talking still happens on your iPhone for now. Quest headsets currently drop an iPhone's call sound right after it starts. Getting your voice through the headset's own mic is the next goal.</p>
+<p class="dim">Texting and notifications are brand new in this version, so expect a few rough edges.</p>
+</section>
+
+<section>
+<h2>Set it up</h2>
+<ol>
+<li><div><h3>Install it</h3><p>Turn on Developer Mode, open this page in the headset's browser, then download and open QuestLine.</p></div></li>
+<li><div><h3>Pair your iPhone</h3><p>On the iPhone, open Settings, then Bluetooth, and leave it open. In QuestLine, press Find my iPhone and accept on both screens.</p></div></li>
+<li><div><h3>Let it see your texts</h3><p>On the iPhone, tap the (i) next to your Quest. Turn on Show Notifications and Sync Contacts.</p></div></li>
+</ol>
+</section>
+
+</main>
+<footer><span id="ver">QuestLine</span><a href="https://github.com/SleeeeeepyLMAO/QuestLine">Source on GitHub</a><span>Not made or endorsed by Apple or Meta.</span></footer>
+<script>
+// version.json is rewritten with every release, so the button always gives the newest build.
+fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(v => {
+  const get = document.getElementById('get');
+  get.href = 'QuestLine.apk?v=' + encodeURIComponent(v.version); get.download = 'QuestLine-' + v.version + '.apk';
+  document.getElementById('info').textContent = 'Version ' + v.version + ' beta, ' + v.size + '. For Quest 3 and 3S. Needs Developer Mode.';
+  document.getElementById('ver').textContent = 'QuestLine ' + v.version;
+}).catch(() => {});
+</script>
+</body>
+</html>
