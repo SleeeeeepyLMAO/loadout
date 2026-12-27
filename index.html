@@ -47,7 +47,8 @@ img{display:block;width:min(1040px,100%);height:auto;margin-top:clamp(40px,7vh,7
 // Add a command here and it gets its own Copy button.
 const commands = [
   ['QuestLine call sound check', `echo "--- voice link:"; dumpsys bluetooth_manager | grep -iE "sco|esco" | cut -c1-170 | tail -25; echo "--- call settings:"; getprop | grep -i hfp; echo "--- log:"; logcat -d | grep -iE "btm_sco|btif_sock_sco|hfp|questline" | cut -c1-190 | tail -40`],
-  ['QuestLine pop-ups fix', `pm grant app.questline android.permission.POST_NOTIFICATIONS; cmd appops set app.questline POST_NOTIFICATION allow; dumpsys notification --noredact 2>/dev/null | grep -A3 -i 'app.questline' | head -12; dumpsys package app.questline | grep -i POST_NOTIFICATIONS`],
+  ['QuestLine pop-ups fix', `pm grant app.questline android.permission.POST_NOTIFICATIONS; cmd appops set app.questline POST_NOTIFICATION allow; cmd appops set app.questline SYSTEM_ALERT_WINDOW allow; settings put global heads_up_notifications_enabled 1; echo Done`],
+  ['QuestLine headset check', `cmd notification post -S bigtext -t "Android test" ql "If this popped up, tell Claude" >/dev/null 2>&1; echo "--- quiet mode: $(settings get global zen_mode), pop-ups: $(settings get global heads_up_notifications_enabled)"; echo "--- channels:"; dumpsys notification | grep -E "mId='(calls2|texts2|apps2|link)'" | grep -oE "mId='[a-z0-9]*'|mImportance=[0-9]|mUserLockedFields=[0-9]+" | paste -sd' ' - | cut -c1-400; echo "--- motors:"; cmd vibrator_manager list 2>&1 | head -5; dumpsys input 2>/dev/null | grep -iE "vibrator" | sort | uniq -c | head -8; echo "--- controllers:"; dumpsys input 2>/dev/null | grep -E "^ +(-?[0-9]+): " | cut -c1-70 | head -12`],
 ];
 for (const [name, text] of commands) {
   const box = document.createElement('article'), title = document.createElement('h3'), copy = document.createElement('button'), code = document.createElement('pre');
