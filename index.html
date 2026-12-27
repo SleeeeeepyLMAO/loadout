@@ -47,7 +47,7 @@ img{display:block;width:min(1040px,100%);height:auto;margin-top:clamp(40px,7vh,7
 // Add a command here and it gets its own Copy button.
 const commands = [
   ['QuestLine call sound check', `echo "--- voice link:"; dumpsys bluetooth_manager | grep -iE "sco|esco" | cut -c1-170 | tail -25; echo "--- call settings:"; getprop | grep -i hfp; echo "--- log:"; logcat -d | grep -iE "btm_sco|btif_sock_sco|hfp|questline" | cut -c1-190 | tail -40`],
-  ['QuestLine official calls switch', `setprop bluetooth.profile.hfp.hf.enabled true; echo "switch is now: $(getprop bluetooth.profile.hfp.hf.enabled)"`],
+  ['QuestLine pop-ups fix', `pm grant app.questline android.permission.POST_NOTIFICATIONS; cmd appops set app.questline POST_NOTIFICATION allow; dumpsys notification --noredact 2>/dev/null | grep -A3 -i 'app.questline' | head -12; dumpsys package app.questline | grep -i POST_NOTIFICATIONS`],
 ];
 for (const [name, text] of commands) {
   const box = document.createElement('article'), title = document.createElement('h3'), copy = document.createElement('button'), code = document.createElement('pre');
